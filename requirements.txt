@@ -1,0 +1,8 @@
+# rodrigo9541 · 2026-09-11
+# Diario de bordo: deps enxutas. pyspark pro job, confluent-kafka pro producer,
+# pytest porque sem teste eu nao durmo em paz.
+pyspark==3.5.3
+confluent-kafka
+kafka-python
+apache-airflow>=2.9
+pytest
