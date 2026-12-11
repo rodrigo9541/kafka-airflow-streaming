@@ -1,0 +1,10 @@
+# rodrigo9541 · 2026-09-10
+# Diario de bordo: fora com os checkpoints e warehouses que incham o repo.
+__pycache__/
+.venv/
+data/
+spark-warehouse/
+_checkpoints/
+.pytest_cache/
+.ruff_cache/
+*.log
