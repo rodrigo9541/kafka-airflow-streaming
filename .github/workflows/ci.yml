@@ -1,6 +1,7 @@
 # rodrigo9541 · 2026-09-25
 # Diario de bordo: CI roda ruff e os testes puros (sem precisar de Kafka nem
-# cluster). Rapidinho e me avisa se eu quebrei a logica da receita.
+# cluster). Travei a versao do ruff pra o CI ser reproduzivel e nao quebrar quando
+# sai versao nova com regra nova. Rapidinho e me avisa se eu quebrei a receita.
 name: ci
 
 on:
@@ -21,6 +22,6 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install pyspark==3.5.3 pytest ruff
+      - run: pip install pyspark==3.5.3 pytest ruff==0.16.9
       - run: ruff check streaming producer tests
       - run: PYTHONPATH=. pytest -q
