@@ -1,0 +1,27 @@
+// rodrigo9541 · 2026-09-28
+// Diario de bordo: as medidas DAX do dashboard de vendas ao vivo. O Power BI
+// importa a tabela revenue_per_minute (Delta) e essas medidas fazem o resto.
+// Deixei comentado porque DAX sem comentario e sofrimento pro proximo que mexer.
+
+// Total revenue in the selected window.
+Total Revenue = SUM ( revenue_per_minute[revenue] )
+
+// Purchases and unique buyers.
+Purchases = SUM ( revenue_per_minute[purchases] )
+Buyers = SUM ( revenue_per_minute[buyers] )
+
+// Average order value, guarded against divide-by-zero.
+Avg Order Value =
+DIVIDE ( [Total Revenue], [Purchases] )
+
+// Revenue in the previous minute, for a "live delta" KPI card.
+Revenue Prev Minute =
+CALCULATE (
+    [Total Revenue],
+    DATEADD ( revenue_per_minute[window_start], -1, MINUTE )
+)
+
+// Minute-over-minute growth (%). Shows green/red on the live tile.
+Revenue MoM % =
+VAR prev = [Revenue Prev Minute]
+RETURN DIVIDE ( [Total Revenue] - prev, prev )
