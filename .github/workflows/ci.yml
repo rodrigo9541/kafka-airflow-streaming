@@ -1,0 +1,26 @@
+# rodrigo9541 · 2026-09-25
+# Diario de bordo: CI roda ruff e os testes puros (sem precisar de Kafka nem
+# cluster). Rapidinho e me avisa se eu quebrei a logica da receita.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install pyspark==3.5.3 pytest ruff
+      - run: ruff check streaming producer tests
+      - run: PYTHONPATH=. pytest -q
